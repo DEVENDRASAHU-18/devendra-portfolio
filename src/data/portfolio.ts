@@ -29,9 +29,8 @@ export const SITE_CONFIG = {
   email: 'devsahu3415@gmail.com',
 
   /**
-   * PERSONAL LINKS — edit these values for permanent links.
-   * Leave a URL as '' to keep its card in the honest "profile link placeholder" state.
-   * Never fill these with guessed or invented handles.
+   * PERSONAL LINKS — fixed, read-only profile URLs used across Contact and Footer.
+   * Visitors can only view and follow these links through the website interface.
    */
   linkedinUrl: 'https://www.linkedin.com/in/devendra-sahu-29b93b380',
   githubUrl: 'https://github.com/DEVENDRASAHU-18',

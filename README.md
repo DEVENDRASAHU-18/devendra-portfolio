@@ -16,7 +16,7 @@ npm run preview  # serve production build locally
 Almost all content lives in **`src/data/portfolio.ts`**:
 
 - **Email, degree, batch, location** — `SITE_CONFIG` (email also appears in structured metadata in `index.html`).
-- **LinkedIn / GitHub** — pre-configured with your real profile URLs in `SITE_CONFIG.linkedinUrl` and `SITE_CONFIG.githubUrl` (edit them there if they ever change). Set either to to full `https://` profile URLs. Leave them as `''` to keep the honest placeholder cards. Visitors can also preview links locally in the browser via the placeholder card buttons (saved only in that browser's `localStorage`).
+- **LinkedIn / GitHub** — fixed, read-only profile URLs in `SITE_CONFIG.linkedinUrl` and `SITE_CONFIG.githubUrl`. Visitors can only view and click these links; there are no visitor-facing link editing controls.
 - **3D body model** — the About section shows an interactive 3D body model (`src/assets/devendra-body.glb`) generated from Devendra's photo, rendered with a transparent background (no backdrop geometry). Visitors can drag horizontally to rotate 360° or use the Front / Left 3/4 / Right 3/4 / Back view buttons. Replace `src/assets/devendra-body.glb` and the `modelUrl` import in `src/sections/About.tsx` to swap it. The hero section plays the default 3D Data Universe animation without formation or pause controls.
 - **Skills** — edit `SKILLS` and `SKILL_CATEGORIES`. There are intentionally no proficiency percentages.
 - **Projects** — `SITE_CONFIG.projects` is intentionally `[]` so the section renders the designed empty state. Add real project objects (`title`, `description`, `technologies`, optional `githubUrl`, `liveUrl`, `imageUrl`) to switch automatically to the project grid without redesigning the section.

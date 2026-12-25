@@ -21,7 +21,7 @@ export default function Skills() {
   const categoryTitle = SKILL_CATEGORIES.find((c) => c.id === filter)?.label ?? 'All technologies'
 
   return (
-    <section id="skills" aria-labelledby="skills-title" className="relative py-24 sm:py-32">
+    <section id="skills" aria-labelledby="skills-title" className="relative py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <SectionHeader
           id="skills-title"

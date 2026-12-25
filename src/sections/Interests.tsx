@@ -10,7 +10,7 @@ export default function Interests() {
   const reduced = useReducedMotion()
 
   return (
-    <section id="interests" aria-labelledby="interests-title" className="relative py-24 sm:py-32">
+    <section id="interests" aria-labelledby="interests-title" className="relative py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <SectionHeader
           id="interests-title"

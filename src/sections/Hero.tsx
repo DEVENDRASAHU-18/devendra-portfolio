@@ -10,7 +10,7 @@ export default function Hero() {
   const skipEntrance = Boolean(reduced) || manualCapture
 
   return (
-    <section id="home" aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pb-8 pt-28 sm:pt-32 lg:pb-10">
+    <section id="home" aria-labelledby="hero-title" className="relative flex min-h-[88svh] flex-col justify-between overflow-hidden pb-6 pt-24 sm:pt-28 lg:pb-8">
       <div className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-6 lg:px-10">
         <motion.div
           className="relative z-10 lg:col-span-6 xl:col-span-6"

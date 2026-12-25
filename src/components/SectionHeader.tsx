@@ -17,7 +17,7 @@ export default function SectionHeader({ id, title, meta, description, action }: 
       whileInView={{ y: 0 }}
       viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 0.65, ease: [0.23, 1, 0.32, 1] }}
-      className="mb-12 border-b border-white/10 pb-8 md:mb-16 md:pb-10"
+      className="mb-8 border-b border-white/10 pb-6 md:mb-10 md:pb-8"
     >
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div className="max-w-2xl">

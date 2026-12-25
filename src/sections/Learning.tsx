@@ -14,7 +14,7 @@ export default function Learning() {
   const next = () => setActiveIndex((i) => (i + 1) % LEARNING_TOPICS.length)
 
   return (
-    <section id="learning" aria-labelledby="learning-title" className="relative py-24 sm:py-32">
+    <section id="learning" aria-labelledby="learning-title" className="relative py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <SectionHeader
           id="learning-title"
@@ -189,7 +189,7 @@ export default function Learning() {
         </div>
 
         <motion.blockquote
-          className="relative mt-12 overflow-hidden rounded-3xl border border-[#7C5CFC]/25 bg-gradient-to-r from-[#7C5CFC]/14 via-[#101622]/90 to-[#00D4FF]/10 p-7 sm:p-10"
+          className="relative mt-10 overflow-hidden rounded-3xl border border-[#7C5CFC]/25 bg-gradient-to-r from-[#7C5CFC]/14 via-[#101622]/90 to-[#00D4FF]/10 p-7 sm:p-10"
           initial={reduced ? false : { y: 20 }}
           whileInView={{ y: 0 }}
           viewport={{ once: true, amount: 0.4 }}

@@ -1,14 +1,8 @@
 import { useMemo, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { Check, Copy, Github, Linkedin, Link2, Mail, MessageSquare, Send, Settings2 } from 'lucide-react'
+import { Check, Copy, Github, Linkedin, Link2, Mail, MessageSquare, Send } from 'lucide-react'
 import SectionHeader from '@/components/SectionHeader'
 import { SITE_CONFIG } from '@/data/portfolio'
-import type { SocialLinks } from '@/components/SocialLinkDialog'
-
-interface ContactProps {
-  links: SocialLinks
-  onOpenLinkSettings: (field: 'linkedin' | 'github') => void
-}
 
 interface FormValues {
   name: string
@@ -19,7 +13,7 @@ interface FormValues {
 
 type FormErrors = Partial<Record<keyof FormValues, string>>
 
-export default function Contact({ links, onOpenLinkSettings }: ContactProps) {
+export default function Contact() {
   const reduced = useReducedMotion()
   const [values, setValues] = useState<FormValues>({ name: '', email: '', subject: '', message: '' })
   const [errors, setErrors] = useState<FormErrors>({})
@@ -104,7 +98,7 @@ export default function Contact({ links, onOpenLinkSettings }: ContactProps) {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative py-24 sm:py-32">
+    <section id="contact" aria-labelledby="contact-title" className="relative py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <SectionHeader
           id="contact-title"
@@ -152,12 +146,12 @@ export default function Contact({ links, onOpenLinkSettings }: ContactProps) {
             </div>
           </motion.div>
 
-          {([
-            { key: 'linkedin' as const, title: 'LinkedIn', Icon: Linkedin, url: links.linkedin },
-            { key: 'github' as const, title: 'GitHub', Icon: Github, url: links.github },
-          ]).map(({ key, title, Icon, url }, idx) => (
+          {[
+            { title: 'LinkedIn', Icon: Linkedin, url: SITE_CONFIG.linkedinUrl },
+            { title: 'GitHub', Icon: Github, url: SITE_CONFIG.githubUrl },
+          ].map(({ title, Icon, url }, idx) => (
             <motion.div
-              key={key}
+              key={title}
               className="hairline-card flex flex-col justify-between rounded-3xl p-6 sm:p-7"
               initial={reduced ? false : { y: 20 }}
               whileInView={{ y: 0 }}
@@ -170,50 +164,24 @@ export default function Contact({ links, onOpenLinkSettings }: ContactProps) {
                     <Icon className="h-5 w-5" />
                   </span>
                   <span className="font-mono-tech text-xs uppercase tracking-wider text-[#A0AAB8]">
-                    {url ? 'Profile linked' : 'Editable placeholder'}
+                    Profile linked
                   </span>
                 </div>
                 <h3 className="mt-6 font-display text-xl font-semibold text-[#F5F7FA]">{title}</h3>
-                {url ? (
-                  <a href={url} target="_blank" rel="noreferrer" className="font-mono-tech mt-2 block break-all text-sm text-[#00D4FF] underline-offset-4 hover:underline">
-                    {url}
-                  </a>
-                ) : (
-                  <p className="mt-2 text-sm leading-relaxed text-[#A0AAB8]">
-                    No profile URL has been added yet — add yours in config or preview it locally below.
-                  </p>
-                )}
+                <a href={url} target="_blank" rel="noreferrer" className="font-mono-tech mt-2 block break-all text-sm text-[#00D4FF] underline-offset-4 hover:underline">
+                  {url}
+                </a>
               </div>
               <div className="mt-7">
-                {url ? (
-                  <div className="flex flex-wrap gap-2">
-                    <a href={url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#00D4FF]/30 bg-[#00D4FF]/10 px-4 text-xs font-semibold text-[#8ceeff] hover:bg-[#00D4FF]/20">
-                      Visit {title} <Link2 className="h-3.5 w-3.5" />
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => onOpenLinkSettings(key)}
-                      className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl border border-white/12 px-3 text-xs text-[#A0AAB8] hover:bg-white/5 hover:text-white"
-                    >
-                      <Settings2 className="h-3.5 w-3.5" /> Edit
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => onOpenLinkSettings(key)}
-                    className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/14 bg-white/[0.03] px-4 text-xs font-semibold text-[#F5F7FA] transition-colors hover:border-[#7C5CFC]/50 hover:bg-[#7C5CFC]/10"
-                  >
-                    <Settings2 className="h-3.5 w-3.5 text-[#A58DFF]" />
-                    Add {title} profile URL
-                  </button>
-                )}
+                <a href={url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#00D4FF]/30 bg-[#00D4FF]/10 px-4 text-xs font-semibold text-[#8ceeff] hover:bg-[#00D4FF]/20">
+                  Visit {title} <Link2 className="h-3.5 w-3.5" />
+                </a>
               </div>
             </motion.div>
           ))}
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           <motion.div
             className="lg:col-span-5"
             initial={reduced ? false : { y: 22 }}

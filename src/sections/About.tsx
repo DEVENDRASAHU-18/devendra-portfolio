@@ -32,7 +32,7 @@ export default function About() {
   const [viewAngle, setViewAngle] = useState(0)
 
   return (
-    <section id="about" aria-labelledby="about-title" className="relative overflow-x-clip py-24 sm:py-32">
+    <section id="about" aria-labelledby="about-title" className="relative overflow-x-clip py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <SectionHeader
           id="about-title"
@@ -41,7 +41,7 @@ export default function About() {
           description="Technology, programming, and the quiet satisfaction of finding a signal inside a noisy dataset."
         />
 
-        <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <motion.div
             className="relative mx-auto w-full max-w-md lg:col-span-5 lg:mx-0"
             initial={reduced ? false : { y: 28 }}
@@ -134,7 +134,7 @@ export default function About() {
               </p>
             </motion.div>
 
-            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {INFO_CARDS.map((card, index) => {
                 const Icon = card.icon
                 return (

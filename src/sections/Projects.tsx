@@ -10,7 +10,7 @@ export default function Projects() {
   const projects = SITE_CONFIG.projects
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="relative py-24 sm:py-32">
+    <section id="projects" aria-labelledby="projects-title" className="relative py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <SectionHeader
           id="projects-title"

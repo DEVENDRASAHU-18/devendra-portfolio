@@ -6,7 +6,7 @@ export default function Education() {
   const reduced = useReducedMotion()
 
   return (
-    <section id="education" aria-labelledby="education-title" className="relative py-24 sm:py-32">
+    <section id="education" aria-labelledby="education-title" className="relative py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <SectionHeader
             id="education-title"
@@ -15,7 +15,7 @@ export default function Education() {
             description="A focused academic journey building computer science foundations around a passion for data."
           />
 
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="relative lg:col-span-8">
             <div className="absolute bottom-8 left-[19px] top-4 w-px bg-white/10 " />
             <motion.div

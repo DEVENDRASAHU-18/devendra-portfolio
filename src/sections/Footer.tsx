@@ -1,18 +1,12 @@
 import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react'
 import { NAV_ITEMS, SITE_CONFIG } from '@/data/portfolio'
-import type { SocialLinks } from '@/components/SocialLinkDialog'
 import { scrollToHash } from '@/lib/scroll'
 
-interface FooterProps {
-  links: SocialLinks
-  onOpenLinkSettings: (field: 'linkedin' | 'github') => void
-}
-
-export default function Footer({ links, onOpenLinkSettings }: FooterProps) {
+export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative border-t border-white/10 bg-[#070A10]/85 py-12 sm:py-14">
+    <footer className="relative border-t border-white/10 bg-[#070A10]/85 py-10">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
           <div>
@@ -29,50 +23,26 @@ export default function Footer({ links, onOpenLinkSettings }: FooterProps) {
             >
               <Mail className="h-4 w-4" />
             </a>
-            {links.linkedin ? (
-              <a
-                href={links.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Visit Devendra Sahu on LinkedIn"
-                title="LinkedIn"
-                className="grid h-11 w-11 place-items-center rounded-xl border border-white/12 bg-white/[0.03] text-[#d5dce8] transition-colors hover:border-[#7C5CFC]/50 hover:text-white"
-              >
-                <Linkedin className="h-4 w-4" />
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => onOpenLinkSettings('linkedin')}
-                aria-label="Configure LinkedIn profile URL placeholder"
-                title="LinkedIn profile URL placeholder — click to configure"
-                className="grid h-11 w-11 cursor-pointer place-items-center rounded-xl border border-dashed border-white/20 bg-white/[0.02] text-[#A0AAB8] transition-colors hover:border-[#7C5CFC] hover:text-white"
-              >
-                <Linkedin className="h-4 w-4" />
-              </button>
-            )}
-            {links.github ? (
-              <a
-                href={links.github}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Visit Devendra Sahu on GitHub"
-                title="GitHub"
-                className="grid h-11 w-11 place-items-center rounded-xl border border-white/12 bg-white/[0.03] text-[#d5dce8] transition-colors hover:border-[#7C5CFC]/50 hover:text-white"
-              >
-                <Github className="h-4 w-4" />
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => onOpenLinkSettings('github')}
-                aria-label="Configure GitHub profile URL placeholder"
-                title="GitHub profile URL placeholder — click to configure"
-                className="grid h-11 w-11 cursor-pointer place-items-center rounded-xl border border-dashed border-white/20 bg-white/[0.02] text-[#A0AAB8] transition-colors hover:border-[#7C5CFC] hover:text-white"
-              >
-                <Github className="h-4 w-4" />
-              </button>
-            )}
+            <a
+              href={SITE_CONFIG.linkedinUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Visit Devendra Sahu on LinkedIn"
+              title="LinkedIn"
+              className="grid h-11 w-11 place-items-center rounded-xl border border-white/12 bg-white/[0.03] text-[#d5dce8] transition-colors hover:border-[#7C5CFC]/50 hover:text-white"
+            >
+              <Linkedin className="h-4 w-4" />
+            </a>
+            <a
+              href={SITE_CONFIG.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Visit Devendra Sahu on GitHub"
+              title="GitHub"
+              className="grid h-11 w-11 place-items-center rounded-xl border border-white/12 bg-white/[0.03] text-[#d5dce8] transition-colors hover:border-[#7C5CFC]/50 hover:text-white"
+            >
+              <Github className="h-4 w-4" />
+            </a>
             <button
               type="button"
               onClick={() => scrollToHash('#home')}
@@ -84,7 +54,7 @@ export default function Footer({ links, onOpenLinkSettings }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#A0AAB8] sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col justify-between gap-4 border-t border-white/10 pt-5 text-xs text-[#A0AAB8] sm:flex-row sm:items-center">
           <p>© {year} {SITE_CONFIG.name}. All rights reserved.</p>
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2">
             {NAV_ITEMS.map((item) => (
