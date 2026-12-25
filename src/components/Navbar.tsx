@@ -113,14 +113,7 @@ export default function Navbar() {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
-            <a
-              href={`mailto:${SITE_CONFIG.email}`}
-              className="hidden min-h-11 items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-4 text-sm font-medium text-[#F5F7FA] transition-colors hover:border-[#00D4FF]/45 hover:bg-[#00D4FF]/10 lg:inline-flex"
-            >
-              Say hello
-              <ArrowUpRight className="h-4 w-4 text-[#00D4FF]" />
-            </a>
+          <div className="flex items-center gap-3 md:hidden">
             <button
               ref={menuTriggerRef}
               type="button"
