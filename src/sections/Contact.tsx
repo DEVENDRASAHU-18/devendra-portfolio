@@ -24,13 +24,33 @@ export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null)
 
   const formattedMessage = useMemo(
-    () => `Hi Devendra,\n\n${values.message}\n\nBest regards,\n${values.name}\n${values.email}`,
+    () => `Hi Devendra,\n\n${values.message.trim()}\n\nBest regards,\n${values.name.trim()}\n${values.email.trim()}`,
     [values],
   )
 
-  const mailtoDraft = useMemo(() => {
+  const buildGmailComposeUrl = (subject: string, body?: string) => {
+    const params = new URLSearchParams({
+      view: 'cm',
+      fs: '1',
+      to: SITE_CONFIG.email,
+      su: subject,
+    })
+    if (body) params.set('body', body)
+    return `https://mail.google.com/mail/?${params.toString()}`
+  }
+
+  const directGmailUrl = useMemo(
+    () =>
+      buildGmailComposeUrl(
+        'Portfolio enquiry',
+        'Hi Devendra,\n\nI visited your portfolio and would love to connect.\n\nBest regards,',
+      ),
+    [],
+  )
+
+  const gmailDraftUrl = useMemo(() => {
     const subject = values.subject.trim() || 'Portfolio enquiry'
-    return `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedMessage)}`
+    return buildGmailComposeUrl(subject, formattedMessage)
   }, [values.subject, formattedMessage])
 
   const validate = (v: FormValues): FormErrors => {
@@ -94,7 +114,10 @@ export default function Contact() {
       return
     }
     setDraftReady(true)
-    setFeedback('Your message passed validation. Choose “Open in email app” below to send it — nothing has been sent automatically.')
+    window.open(gmailDraftUrl, '_blank', 'noopener,noreferrer')
+    setFeedback(
+      'Your message passed validation. Opening Gmail Compose in a new tab — if it does not open automatically, click “Open in Gmail” below. Please review your draft and manually click Send in Gmail; nothing has been sent automatically.',
+    )
   }
 
   return (
@@ -124,14 +147,21 @@ export default function Contact() {
               </div>
               <h3 className="mt-6 font-display text-xl font-semibold text-[#F5F7FA]">Email</h3>
               <a
-                href={`mailto:${SITE_CONFIG.email}`}
+                href={directGmailUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="font-mono-tech mt-2 block break-all text-sm text-[#00D4FF] underline-offset-4 hover:underline sm:text-base"
               >
                 {SITE_CONFIG.email}
               </a>
             </div>
             <div className="mt-7 flex flex-wrap gap-2">
-              <a href={`mailto:${SITE_CONFIG.email}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#7C5CFC] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#8d72ff]">
+              <a
+                href={directGmailUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#7C5CFC] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#8d72ff]"
+              >
                 Write an email <Send className="h-3.5 w-3.5" />
               </a>
               <button
@@ -194,12 +224,12 @@ export default function Contact() {
             </div>
             <h3 className="mt-6 font-display text-3xl font-bold text-[#F5F7FA]">Start a conversation</h3>
             <p className="mt-4 max-w-md text-base leading-relaxed text-[#A0AAB8]">
-              Whether it is a student project idea, a learning community, or a simple hello — write a message and prepare it directly for your email app.
+              Whether it is a student project idea, a learning community, or a simple hello — write a message and open it as a prefilled draft in Gmail.
             </p>
             <div className="mt-8 rounded-2xl border border-white/10 bg-[#101622]/70 p-5 text-sm leading-relaxed text-[#A0AAB8]">
               <p className="font-semibold text-[#F5F7FA]">How sending works</p>
               <p className="mt-2">
-                This site is a static frontend without a mail server. Validating the form prepares a complete email draft for <code className="font-mono-tech text-[#00D4FF]">{SITE_CONFIG.email}</code> — you choose when to send it from your own email client.
+                This site is a static frontend without a mail server. Submitting a valid form opens a prefilled Gmail Compose draft for <code className="font-mono-tech text-[#00D4FF]">{SITE_CONFIG.email}</code> in a new browser tab — nothing is sent automatically, so you must manually click Send in Gmail.
               </p>
             </div>
           </motion.div>
@@ -300,11 +330,13 @@ export default function Contact() {
               {draftReady ? (
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <a
-                    href={mailtoDraft}
+                    href={gmailDraftUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#7C5CFC] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#8d72ff]"
                   >
                     <Send className="h-4 w-4" />
-                    Open in email app
+                    Open in Gmail
                   </a>
                   <button
                     type="button"

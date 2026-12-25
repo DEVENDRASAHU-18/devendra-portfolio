@@ -188,11 +188,11 @@ This portfolio is a **static frontend application** with **no backend email serv
   - **Subject:** at least 3 non-whitespace characters
   - **Message:** at least 10 non-whitespace characters
 - Invalid fields show inline error messages and move keyboard focus to the first invalid input.
-- When validation passes, the website **prepares a `mailto:` email draft** addressed to `devsahu3415@gmail.com` with the encoded subject and a formatted body containing the sender's name, email, and message.
-- After validation, two actions become available:
-  - **Open in email app:** opens the visitor's own email client with the draft pre-filled.
+- When validation passes, submitting the form **opens a prefilled Gmail Compose window** in a new browser tab addressed to `devsahu3415@gmail.com`. The draft includes the visitor's name, email, subject, and complete message (safely encoded with `URLSearchParams`).
+- After validation, two actions remain available:
+  - **Open in Gmail:** opens the prefilled Gmail Compose draft in a new browser tab (useful if a browser blocks the tab from opening on submit).
   - **Copy message:** copies the formatted message text to the clipboard.
-- **Emails are never sent automatically by the website.** The visitor chooses when and whether to send the draft from their own email client.
+- **Emails are never sent automatically by the website.** Visitors must review the draft and manually click **Send** in Gmail.
 
 ## 3D Architecture and Performance Optimizations
 
